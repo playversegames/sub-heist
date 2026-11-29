@@ -157,7 +157,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t
   else if(a==="gout"){if(auth)signOut(auth).finally(()=>location.reload())}});
 let auth=null,AU=null;try{auth=getAuth(initializeApp(FBCFG))}catch(e){}
 function signScreen(){modal(`<h2>📺 Sub Heist</h2><p class="mut">Checking sign-in… Sign in at the Playverse lobby to play. Your progress is saved per account.</p><a href="/?next=${encodeURIComponent(location.pathname+location.search)}"><button type="button">Go to sign in</button></a>`);const c=$("modal").querySelector('[data-a="close"]');if(c)c.remove()}
-function begin(u){if(started)return;AU=u;loadSave(u.uid);PN=String(u.displayName||(u.email||"Player").split("@")[0]).split(" ")[0].slice(0,12);ls.set("sh2-name",PN);ls.set("sh2-uid",u.uid);started=true;modal("");try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape").catch(()=>{})}catch(e){}}
+function begin(u){if(started)return;AU=u;loadSave(u.uid);PN=String(u.displayName||(u.email||"Player").split("@")[0]).trim().slice(0,24);ls.set("sh2-name",PN);ls.set("sh2-uid",u.uid);started=true;modal("");try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape").catch(()=>{})}catch(e){}}
 signScreen();if(auth)onAuthStateChanged(auth,u=>{if(u&&!u.isAnonymous)begin(u);else location.replace("/?next="+encodeURIComponent(location.pathname+location.search))});
 requestAnimationFrame(loop);
 
